@@ -1,0 +1,263 @@
+{
+  "dataset": "online_retail.csv",
+  "total_transactions": 33849,
+  "total_products": 5239,
+  "protocol": {
+    "split": "chronological by invoice date",
+    "window_baskets": 15000,
+    "train_baskets": 10500,
+    "ranker_baskets": 1124,
+    "tune_baskets": 1125,
+    "test_baskets": 2251,
+    "test_cases": 2000,
+    "train_period": [
+      "2011-01-28T14:57:00",
+      "2011-10-10T08:58:00"
+    ],
+    "test_period": [
+      "2011-11-13T13:27:00",
+      "2011-12-09T12:50:00"
+    ],
+    "context": "random 50% of each test basket shown, other 50% hidden (seeded)",
+    "seed": 42,
+    "leakage_guard": "rules, co-occurrence, popularity and SVD built from train split only"
+  },
+  "models": [
+    {
+      "name": "Random Forest",
+      "era": "old_ml",
+      "is_proposed": false,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 118.304,
+      "backend": "sklearn.RandomForest",
+      "hit@10": 0.755,
+      "ndcg@10": 0.2733,
+      "precision@10": 0.1905,
+      "recall@10": 0.2094,
+      "f1": 0.1674,
+      "ci95": {
+        "ndcg@10": [
+          0.2635,
+          0.2856
+        ],
+        "hit@10": [
+          0.736,
+          0.775
+        ]
+      },
+      "rank": 1
+    },
+    {
+      "name": "IntelliCommerce HRE",
+      "era": "proposed",
+      "is_proposed": true,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 77.69,
+      "backend": null,
+      "hit@10": 0.7535,
+      "ndcg@10": 0.2733,
+      "precision@10": 0.1887,
+      "recall@10": 0.2084,
+      "f1": 0.1663,
+      "ci95": {
+        "ndcg@10": [
+          0.2634,
+          0.2853
+        ],
+        "hit@10": [
+          0.734,
+          0.773
+        ]
+      },
+      "rank": 2
+    },
+    {
+      "name": "XGBoost",
+      "era": "ml",
+      "is_proposed": false,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 77.691,
+      "backend": "xgboost",
+      "hit@10": 0.7525,
+      "ndcg@10": 0.2715,
+      "precision@10": 0.1882,
+      "recall@10": 0.2075,
+      "f1": 0.1655,
+      "ci95": {
+        "ndcg@10": [
+          0.2617,
+          0.2832
+        ],
+        "hit@10": [
+          0.734,
+          0.771
+        ]
+      },
+      "rank": 3
+    },
+    {
+      "name": "LightGBM",
+      "era": "modern_ml",
+      "is_proposed": false,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 78.684,
+      "backend": "lightgbm",
+      "hit@10": 0.754,
+      "ndcg@10": 0.2711,
+      "precision@10": 0.1892,
+      "recall@10": 0.2087,
+      "f1": 0.1665,
+      "ci95": {
+        "ndcg@10": [
+          0.2616,
+          0.2829
+        ],
+        "hit@10": [
+          0.7345,
+          0.7735
+        ]
+      },
+      "rank": 4
+    },
+    {
+      "name": "Item-CF",
+      "era": "classic",
+      "is_proposed": false,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 57.104,
+      "backend": null,
+      "hit@10": 0.7415,
+      "ndcg@10": 0.2543,
+      "precision@10": 0.1727,
+      "recall@10": 0.1967,
+      "f1": 0.1553,
+      "ci95": {
+        "ndcg@10": [
+          0.2443,
+          0.266
+        ],
+        "hit@10": [
+          0.7215,
+          0.762
+        ]
+      },
+      "rank": 5
+    },
+    {
+      "name": "SVD-MF",
+      "era": "classic",
+      "is_proposed": false,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 2.58,
+      "backend": null,
+      "hit@10": 0.5445,
+      "ndcg@10": 0.1456,
+      "precision@10": 0.0988,
+      "recall@10": 0.1242,
+      "f1": 0.0927,
+      "ci95": {
+        "ndcg@10": [
+          0.1374,
+          0.1539
+        ],
+        "hit@10": [
+          0.5225,
+          0.567
+        ]
+      },
+      "rank": 6
+    },
+    {
+      "name": "ARM (Apriori / FP-Growth)",
+      "era": "legacy",
+      "is_proposed": false,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 0.274,
+      "backend": null,
+      "hit@10": 0.2325,
+      "ndcg@10": 0.0678,
+      "precision@10": 0.0435,
+      "recall@10": 0.0336,
+      "f1": 0.0323,
+      "ci95": {
+        "ndcg@10": [
+          0.0613,
+          0.0749
+        ],
+        "hit@10": [
+          0.2135,
+          0.252
+        ]
+      },
+      "note": "Apriori and FP-Growth mine identical rules at the same thresholds; they differ only in runtime and memory (see arm_comparison).",
+      "rank": 7
+    },
+    {
+      "name": "Popularity",
+      "era": "baseline",
+      "is_proposed": false,
+      "is_ours": true,
+      "source": "Our experiment",
+      "runtime_ms": 13.327,
+      "backend": null,
+      "hit@10": 0.229,
+      "ndcg@10": 0.0386,
+      "precision@10": 0.0302,
+      "recall@10": 0.0304,
+      "f1": 0.0252,
+      "ci95": {
+        "ndcg@10": [
+          0.0347,
+          0.0425
+        ],
+        "hit@10": [
+          0.2105,
+          0.247
+        ]
+      },
+      "rank": 8
+    }
+  ],
+  "hre": {
+    "weights": {
+      "item_cf": 0.5,
+      "arm": 0.0,
+      "svd_mf": 0.0,
+      "popularity": 0.1,
+      "ranker": 2.0
+    },
+    "ranker": "XGBoost",
+    "tune_ndcg@10": 0.2914,
+    "combinations_tried": 1152
+  },
+  "improvement": {
+    "ndcg_gain_vs_best_single": 0.0,
+    "hit_gain_vs_best_single": -0.0015,
+    "best_single_model": "Random Forest",
+    "proposed_rank": 2,
+    "p_value_ndcg": 0.5135,
+    "significant_at_0.05": false
+  },
+  "arm_comparison": {
+    "identical_rules": true,
+    "apriori": {
+      "runtime_ms": 389.56,
+      "rule_count": 267,
+      "avg_lift": 7.5886,
+      "peak_memory_mb": 4.71
+    },
+    "fpgrowth": {
+      "runtime_ms": 3934.62,
+      "rule_count": 267,
+      "avg_lift": 7.5886,
+      "peak_memory_mb": 22.42
+    }
+  }
+}

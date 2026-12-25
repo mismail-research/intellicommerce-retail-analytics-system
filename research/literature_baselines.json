@@ -1,0 +1,17 @@
+{
+  "dataset": "UCI Online Retail / Retail CSV",
+  "note": "Figures as reported in each source paper, on their own datasets, splits and metric definitions. They are context only and are NOT directly comparable with data/processed/model_results.json, where every model is scored on the same held-out split.",
+  "models": [
+    {"name": "Apriori", "era": "legacy", "hit_at_10": 0.72, "ndcg_at_10": 0.58, "f1": 0.70, "accuracy": 0.70, "runtime_ms": 450, "source": "IRJMETS 2024", "is_proposed": false},
+    {"name": "FP-Growth", "era": "legacy", "hit_at_10": 0.78, "ndcg_at_10": 0.65, "f1": 0.75, "accuracy": 0.84, "runtime_ms": 120, "source": "IRJMETS 2024", "is_proposed": false},
+    {"name": "Popularity", "era": "baseline", "hit_at_10": 0.45, "ndcg_at_10": 0.32, "f1": 0.40, "accuracy": 0.42, "runtime_ms": 5, "source": "Standard baseline", "is_proposed": false},
+    {"name": "Item-CF", "era": "classic", "hit_at_10": 0.68, "ndcg_at_10": 0.55, "f1": 0.62, "accuracy": 0.65, "runtime_ms": 80, "source": "Collaborative filtering", "is_proposed": false},
+    {"name": "NCF", "era": "old_dl", "hit_at_10": 0.74, "ndcg_at_10": 0.62, "f1": 0.68, "accuracy": 0.72, "runtime_ms": 350, "source": "MDPI Electronics 2025", "is_proposed": false},
+    {"name": "Random Forest", "era": "old_ml", "hit_at_10": 0.71, "ndcg_at_10": 0.59, "f1": 0.37, "accuracy": 0.68, "runtime_ms": 200, "source": "Instacart benchmark", "is_proposed": false},
+    {"name": "XGBoost", "era": "ml", "hit_at_10": 0.76, "ndcg_at_10": 0.67, "f1": 0.44, "accuracy": 0.74, "runtime_ms": 180, "source": "Instacart benchmark", "is_proposed": false},
+    {"name": "LightGBM", "era": "modern_ml", "hit_at_10": 0.79, "ndcg_at_10": 0.71, "f1": 0.46, "accuracy": 0.77, "runtime_ms": 150, "source": "Programming Insider 2024", "is_proposed": false},
+    {"name": "LightGCN", "era": "modern_dl", "hit_at_10": 0.82, "ndcg_at_10": 0.75, "f1": 0.72, "accuracy": 0.80, "runtime_ms": 420, "source": "MDPI Electronics 2025", "is_proposed": false},
+    {"name": "ARM + Random Forest", "era": "hybrid", "hit_at_10": 0.85, "ndcg_at_10": 0.78, "f1": 0.88, "accuracy": 0.95, "runtime_ms": 380, "source": "IEEE AI Summit 2025", "is_proposed": false},
+    {"name": "LightGCN-CF Hybrid", "era": "hybrid", "hit_at_10": 0.86, "ndcg_at_10": 0.80, "f1": 0.82, "accuracy": 0.88, "runtime_ms": 500, "source": "ACM 2025", "is_proposed": false}
+  ]
+}

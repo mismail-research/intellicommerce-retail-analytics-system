@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0a1f1c"/>
+      <stop offset="50%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#0f766e"/>
+    </linearGradient>
+    <linearGradient id="text" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="100%" stop-color="#a5f3fc"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background rounded square -->
+  <rect width="32" height="32" rx="8" fill="url(#bg)"/>
+
+  <!-- Subtle inner glow ring -->
+  <rect x="1" y="1" width="30" height="30" rx="7.5" fill="none" stroke="url(#ring)" stroke-width="1"/>
+
+  <!-- "IC" monogram text -->
+  <text
+    x="16"
+    y="21.5"
+    font-family="'Sora', 'DM Sans', system-ui, sans-serif"
+    font-size="13"
+    font-weight="700"
+    fill="url(#text)"
+    text-anchor="middle"
+    letter-spacing="-0.5"
+  >IC</text>
+
+  <!-- Small dot accent bottom-right -->
+  <circle cx="26" cy="26" r="2" fill="#2dd4bf" opacity="0.6"/>
+</svg>

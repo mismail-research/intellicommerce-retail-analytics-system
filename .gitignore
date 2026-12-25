@@ -1,0 +1,100 @@
+# ==========================================
+# IntelliCommerce - Git Ignore
+# ==========================================
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Credentials and private keys
+credentials.json
+service-account.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+
+# Python virtual environments
+venv/
+ml/venv/
+.venv/
+env/
+
+# Python cache and compiled files
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Node.js dependencies
+node_modules/
+
+# Build outputs
+dist/
+build/
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs and temporary files
+*.log
+*.tmp
+temp/
+tmp/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# User uploads (keep directory placeholder)
+data/uploads/*
+!data/uploads/.gitkeep
+
+# Full UCI dataset (~96 MB)
+# Download separately; see README "Dataset"
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated ML caches
+data/processed/arm_rules.json
+data/processed/dashboard_cache.json
+data/processed/compare_cache.json
+data/processed/training_progress.json
+
+# Local user store
+# Contains password hashes and per-machine history
+backend/data/firestore/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Test and coverage outputs
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Frontend environment files
+frontend/.env
+frontend/.env.*
+!frontend/.env.example
+
+# Backend environment files
+backend/.env
+backend/.env.*
+!backend/.env.example
+
+# ML environment files
+ml/.env
+ml/.env.*
+!ml/.env.example
